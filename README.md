@@ -25,7 +25,7 @@ Check a used Windows laptop before you pay: a score out of 100, a clear verdict,
 
 Get it from [Releases](../../releases): `HCSL-x.y.z-portable.exe` runs without installing (and leaves nothing behind), `HCSL-x.y.z-setup.exe` installs it. It asks for administrator rights because the disk, BIOS and lock readings need them.
 
-The app isn't code-signed yet, so Windows may show "Windows protected your PC". Click **More info**, then **Run anyway**. Free signing through SignPath is planned.
+The app isn't code-signed yet, so Windows may show "Windows protected your PC". Click **More info**, then **Run anyway**. Free signing through SignPath is planned. See the [Code signing policy](#code-signing-policy).
 
 ## Prices
 
@@ -38,6 +38,23 @@ See [CONTRIBUTING.md](CONTRIBUTING.md) and [ARCHITECTURE.md](ARCHITECTURE.md). E
 ## Why I built this
 
 I built a second-hand laptop checker as my final-year project in 2024, then lost the code. This is the rebuild, done properly and in the open, so anyone buying a used laptop can check it first.
+
+## Code signing policy
+
+Free code signing provided by [SignPath.io](https://about.signpath.io), certificate by [SignPath Foundation](https://signpath.org).
+
+Only builds made by this repository's GitHub Actions workflow, from this repository's source code, are signed, and every release is approved by hand.
+
+**Team roles**
+
+- Committers and reviewers: [razackabbu1998](https://github.com/razackabbu1998) (Abbubacker Sithick J)
+- Approvers: [razackabbu1998](https://github.com/razackabbu1998) (Abbubacker Sithick J)
+
+Changes from anyone else come in as pull requests and are reviewed before they're merged.
+
+**Privacy policy**
+
+This program will not transfer any information to other networked systems unless specifically requested by the user or the person installing or operating it. The one automatic connection is a download of the public price list (`data/prices.json`) from this GitHub repository when the app starts; it sends nothing about your laptop. Warranty pages open in your browser only when you press the button for them. Every reading and the PDF report stay on your computer.
 
 ## Licence
 
