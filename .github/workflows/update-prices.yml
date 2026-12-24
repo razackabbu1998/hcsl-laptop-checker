@@ -1,0 +1,27 @@
+# File: .github/workflows/update-prices.yml
+# What it is for: every 3 days it checks data/prices.json. If the repo setting PRICE_SHEET_CSV_URL is set, it first copies
+#   part prices from that sheet, then saves the change. The app downloads this file at start, so new prices reach everyone.
+# Uses: scripts/check-prices.mjs. Used by: GitHub Actions (on a timer, or by hand from the Actions tab).
+
+name: Update prices                            # the name shown on GitHub
+on:                                            # when it runs
+  schedule: [{ cron: '30 3 */3 * *' }]         # every 3 days at 9:00 AM India time
+  workflow_dispatch:                           # or by hand
+permissions: { contents: write }               # needed to save the new prices
+
+jobs:                                          # the work
+  prices:                                      # one job
+    runs-on: ubuntu-latest                     # any machine will do
+    steps:                                     # step by step
+      - uses: actions/checkout@v4              # get the code
+      - uses: actions/setup-node@v4            # install Node
+        with: { node-version: 22 }             # Node 22
+      - run: node scripts/check-prices.mjs     # copy from the sheet (if set) and check
+        env: { PRICE_SHEET_CSV_URL: '${{ vars.PRICE_SHEET_CSV_URL }}' }   # empty when not set, so it only checks
+      - name: Save new prices                  # only when the file changed
+        run: |
+          git diff --quiet data/prices.json && exit 0
+          git config user.name "hcsl-prices-bot"
+          git config user.email "github-actions[bot]@users.noreply.github.com"
+          git commit -am "Update part prices"
+          git push

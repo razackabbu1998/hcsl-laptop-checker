@@ -1,0 +1,75 @@
+{
+  "version": 1,
+  "updated": "2026-12-24",
+  "country": "IN",
+  "currency": "INR",
+  "note": "Starter values. Part prices are rough online prices for spare parts in India, without the shop's fitting charge. Benchmark scores are approximate. Check and replace them before release 1.0.",
+  "parts": {
+    "battery": { "name": "Laptop battery", "min": 2500, "max": 3000 },
+    "charger": { "name": "Charger (65 W)", "min": 1000, "max": 1800 },
+    "ssd": { "name": "512 GB NVMe SSD", "min": 2800, "max": 4000 },
+    "ram": { "name": "8 GB laptop RAM", "min": 2500, "max": 4000 },
+    "screen": { "name": "Screen panel", "min": 3500, "max": 6000 },
+    "keyboard": { "name": "Keyboard", "min": 1200, "max": 2500 },
+    "touchpad": { "name": "Touchpad", "min": 1500, "max": 3000 },
+    "port": { "name": "Port board or jack", "min": 300, "max": 800 },
+    "webcam": { "name": "Webcam module", "min": 700, "max": 1500 },
+    "mic": { "name": "Microphone", "min": 300, "max": 700 },
+    "speakers": { "name": "Speakers", "min": 600, "max": 1200 },
+    "cooling": { "name": "Cooling fan and thermal paste", "min": 700, "max": 1500 },
+    "hinge": { "name": "Hinge set", "min": 800, "max": 1800 },
+    "wifi": { "name": "Wi-Fi and Bluetooth card", "min": 700, "max": 1500 },
+    "screws": { "name": "Screw set", "min": 150, "max": 300 },
+    "panel": { "name": "Body panel", "min": 1500, "max": 3000 }
+  },
+  "benchmarks": {
+    "lowEnd": { "cores": 4, "ghz": 2.0 },
+    "cpu": {
+      "top": 25000,
+      "low": 10000,
+      "list": [
+        { "name": "celeron n4020", "score": 1600 },
+        { "name": "pentium silver n5030", "score": 2500 },
+        { "name": "i3-6006u", "score": 2400 },
+        { "name": "i5-7200u", "score": 3400 },
+        { "name": "i5-8250u", "score": 6000 },
+        { "name": "i7-8550u", "score": 6200 },
+        { "name": "i5-10210u", "score": 6500 },
+        { "name": "i3-1115g4", "score": 6100 },
+        { "name": "i5-1135g7", "score": 10200 },
+        { "name": "i7-1165g7", "score": 10600 },
+        { "name": "i5-11400h", "score": 16500 },
+        { "name": "i5-1235u", "score": 13500 },
+        { "name": "i5-12450h", "score": 17000 },
+        { "name": "i7-12700h", "score": 27000 },
+        { "name": "i9-12900h", "score": 28500 },
+        { "name": "i7-13700h", "score": 29000 },
+        { "name": "i9-13980hx", "score": 49000 },
+        { "name": "ryzen 3 3250u", "score": 3700 },
+        { "name": "ryzen 5 3500u", "score": 7200 },
+        { "name": "ryzen 5 5500u", "score": 13000 },
+        { "name": "ryzen 5 5600h", "score": 17000 },
+        { "name": "ryzen 7 5800h", "score": 21000 },
+        { "name": "ryzen 5 7530u", "score": 16000 },
+        { "name": "ryzen 7 7840hs", "score": 29000 }
+      ]
+    },
+    "gpu": {
+      "top": 15000,
+      "low": 2500,
+      "list": [
+        { "name": "uhd graphics 620", "score": 1000 },
+        { "name": "iris xe graphics", "score": 2800 },
+        { "name": "geforce mx450", "score": 3500 },
+        { "name": "geforce rtx 2050", "score": 7000 },
+        { "name": "geforce gtx 1650", "score": 7500 },
+        { "name": "geforce rtx 3050 laptop", "score": 10000 },
+        { "name": "geforce rtx 3060 laptop", "score": 14500 },
+        { "name": "geforce rtx 4060 laptop", "score": 18000 },
+        { "name": "geforce rtx 4070 laptop", "score": 21000 },
+        { "name": "geforce rtx 4090 laptop", "score": 30000 }
+      ]
+    }
+  },
+  "launchPrices": []
+}

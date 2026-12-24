@@ -1,0 +1,69 @@
+{
+  "name": "hcsl-laptop-checker",
+  "productName": "HCSL Laptop Checker",
+  "version": "0.1.0",
+  "description": "HCSL (Hardware Checker for Second-hand Laptops): checks a used Windows laptop, scores it out of 100 and suggests a fair price.",
+  "license": "MIT",
+  "author": "Abbubacker Sithick J",
+  "main": "electron/main.cjs",
+  "type": "module",
+  "scripts": {
+    "dev": "vite",
+    "build": "vite build",
+    "start": "vite build && electron .",
+    "test": "vitest run",
+    "check-prices": "node scripts/check-prices.mjs",
+    "dist": "vite build && electron-builder --win portable nsis"
+  },
+  "devDependencies": {
+    "@vitejs/plugin-react": "^6.4.0",
+    "electron": "^45.8.2",
+    "electron-builder": "^26.18.0",
+    "react": "^19.3.1",
+    "react-dom": "^19.3.1",
+    "vite": "^8.4.5",
+    "vitest": "^5.1.2"
+  },
+  "build": {
+    "appId": "io.github.razackabbu1998.hcsl",
+    "productName": "HCSL Laptop Checker",
+    "directories": {
+      "output": "release"
+    },
+    "files": [
+      "dist/**",
+      "electron/**",
+      "data/prices.json",
+      "package.json"
+    ],
+    "asarUnpack": [
+      "electron/stress-worker.cjs"
+    ],
+    "extraResources": [
+      {
+        "from": "scripts/ps",
+        "to": "ps"
+      },
+      {
+        "from": "resources/tools",
+        "to": "tools"
+      }
+    ],
+    "win": {
+      "target": [
+        "portable",
+        "nsis"
+      ],
+      "requestedExecutionLevel": "requireAdministrator",
+      "artifactName": "HCSL-${version}-${arch}-${target}.${ext}"
+    },
+    "portable": {
+      "artifactName": "HCSL-${version}-portable.exe"
+    },
+    "nsis": {
+      "oneClick": false,
+      "allowToChangeInstallationDirectory": true,
+      "artifactName": "HCSL-${version}-setup.exe"
+    }
+  }
+}

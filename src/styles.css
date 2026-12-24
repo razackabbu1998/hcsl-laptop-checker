@@ -1,0 +1,65 @@
+/* File: src/styles.css
+   What it is for: the look of the whole app and of the PDF report (the @media print part).
+   Uses: nothing. Used by: src/main.jsx. */
+
+:root { --ink: #1d2433; --muted: #5d6677; --line: #d9dee7; --bg: #f3f5f9; --accent: #1f5fd6; --good: #1e8a4c; --warn: #b86e00; --bad: #c62828; font-family: "Segoe UI", system-ui, sans-serif; color: var(--ink); background: var(--bg); } /* colours and the Windows font */
+body { margin: 0; } /* no browser margin */
+.app { max-width: 920px; margin: 0 auto; padding: 24px; } /* centred page */
+.card { background: #fff; border: 1px solid var(--line); border-radius: 12px; padding: 24px 28px; } /* the white card each step sits in */
+h1 { margin: 0 0 4px; font-size: 28px; } /* app name */
+h2 { margin: 0 0 12px; } /* step titles */
+h3 { margin: 20px 0 8px; font-size: 17px; } /* section titles */
+.lead { font-size: 18px; } /* the welcome line */
+.muted { color: var(--muted); font-size: 14px; } /* quieter text */
+button { font: inherit; padding: 8px 14px; border: 1px solid var(--line); border-radius: 8px; background: #fff; cursor: pointer; } /* plain buttons */
+button:focus-visible, input:focus-visible { outline: 3px solid var(--accent); outline-offset: 2px; } /* clear keyboard focus */
+button:disabled { opacity: 0.5; cursor: default; } /* buttons that can't be used yet */
+button.primary { background: var(--accent); border-color: var(--accent); color: #fff; } /* the main action */
+button.picked { background: var(--ink); color: #fff; border-color: var(--ink); } /* a chosen answer */
+.buttons { display: flex; justify-content: flex-end; gap: 12px; margin-top: 24px; } /* step buttons on the right */
+progress { width: 100%; height: 14px; } /* progress bars */
+.now { font-weight: 600; } /* the running check */
+.list { list-style: none; padding: 0; } /* result lists */
+.list li { padding: 6px 0; border-bottom: 1px solid var(--line); } /* one result per line */
+.fix { color: var(--muted); } /* what to do about a result */
+.mark { display: inline-block; width: 20px; height: 20px; border-radius: 50%; text-align: center; line-height: 20px; color: #fff; font-size: 13px; font-weight: 700; background: var(--muted); } /* status mark */
+.mark.pass { background: var(--good); } .mark.warn { background: var(--warn); } .mark.fail { background: var(--bad); } /* status colours */
+.choice { display: flex; flex-wrap: wrap; align-items: center; gap: 8px; margin: 10px 0; } /* a question with buttons */
+.choice > span { min-width: 220px; } /* questions line up */
+.ticks label { display: block; margin: 6px 0; } /* tick boxes one per line */
+.form label { display: block; margin: 10px 0; } /* form fields one per line */
+.form input[type=number], .form input[type=date], input:not([type]) { margin-left: 8px; padding: 6px; } /* field spacing */
+.done { color: var(--good); } /* finished steps */
+.warn-text { color: var(--warn); font-weight: 600; } /* inline warnings */
+.inline { list-style: none; padding: 0; display: flex; gap: 16px; flex-wrap: wrap; } /* side-by-side items */
+.colour-page { position: fixed; inset: 0; z-index: 10; cursor: pointer; } /* full-screen colour for the screen test */
+.keyboard { margin: 12px 0; } /* the key drawing */
+.krow { display: flex; gap: 4px; margin-bottom: 4px; } /* one row of keys */
+.key { min-width: 34px; padding: 6px 4px; text-align: center; border: 1px solid var(--line); border-radius: 6px; background: #eceff4; font-size: 12px; } /* one key */
+.key.wide { flex: 1; } /* the space bar */
+.key.ok { background: var(--good); color: #fff; } /* a key that worked */
+.pad { height: 200px; border: 2px dashed var(--line); border-radius: 12px; display: grid; place-items: center; color: var(--muted); user-select: none; } /* the touchpad box */
+.port-row { display: flex; align-items: center; gap: 8px; flex-wrap: wrap; } /* one port */
+.camera { width: 100%; max-width: 480px; background: #000; border-radius: 8px; } /* the webcam picture */
+.meter { height: 14px; background: #eceff4; border-radius: 7px; overflow: hidden; margin: 8px 0; } /* microphone level */
+.meter div { height: 100%; background: var(--good); } /* the moving bar */
+.drawing { width: 100%; max-width: 420px; } /* the body drawing */
+.drawing .part { fill: #eceff4; stroke: var(--ink); } .drawing .part-line { stroke: var(--ink); stroke-width: 4; } .drawing .bad { fill: none; stroke: var(--bad); stroke-width: 3; } .drawing .spot { fill: var(--warn); } .drawing text { font-size: 11px; fill: var(--muted); } /* drawing parts */
+.verdict { display: flex; justify-content: space-between; align-items: center; padding: 16px 20px; border-radius: 10px; color: #fff; font-size: 24px; font-weight: 700; background: var(--muted); } /* the big verdict bar */
+.verdict.good { background: var(--good); } .verdict.fixes { background: var(--accent); } .verdict.thinkTwice { background: var(--warn); } .verdict.walkAway { background: var(--bad); } /* verdict colours */
+.score { font-size: 28px; } /* the score */
+.box { border: 1px solid var(--line); border-radius: 10px; padding: 4px 16px; margin-top: 16px; } /* report boxes */
+.box.danger { border-color: var(--bad); background: #fdecec; } /* red safety and walk-away boxes */
+.box.warn { border-color: var(--warn); background: #fff6e5; } /* amber warnings */
+.tip { font-weight: 600; } /* the bargaining tip */
+table { width: 100%; border-collapse: collapse; font-size: 14px; } /* report tables */
+td { padding: 6px 8px; border-bottom: 1px solid var(--line); vertical-align: top; } /* table cells */
+.details { font-size: 12px; color: var(--muted); } /* technical numbers in small type */
+
+@media print { /* the PDF report */
+  :root { background: #fff; } /* white paper */
+  .app { padding: 0; max-width: none; } /* use the whole page */
+  .card { border: none; padding: 0; } /* no card frame on paper */
+  .no-print { display: none; } /* buttons stay off the PDF */
+  .box, .verdict, tr { break-inside: avoid; } /* don't split a box across pages */
+}

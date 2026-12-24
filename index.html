@@ -1,0 +1,16 @@
+<!doctype html>
+<!-- File: index.html
+     What it is for: the one page the app window loads. React fills the #root box.
+     Uses: src/main.jsx. Used by: Vite (dev server and build), then electron/main.cjs loads the built copy. -->
+<html lang="en"> <!-- English page -->
+  <head> <!-- page settings -->
+    <meta charset="UTF-8" /> <!-- read the ₹ sign and other letters correctly -->
+    <meta http-equiv="Content-Security-Policy" content="default-src 'self'; style-src 'self' 'unsafe-inline'; img-src 'self' data: blob:; media-src 'self' blob: mediastream:; connect-src 'self' ws:" /> <!-- the page may only load its own files, so nothing from the internet can run inside the app -->
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" /> <!-- scale to the window -->
+    <title>HCSL Laptop Checker</title> <!-- window title -->
+  </head> <!-- end of settings -->
+  <body> <!-- page content -->
+    <div id="root"></div> <!-- React draws the app here -->
+    <script type="module" src="/src/main.jsx"></script> <!-- start the app -->
+  </body> <!-- end of content -->
+</html>

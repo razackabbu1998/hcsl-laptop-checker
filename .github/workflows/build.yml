@@ -1,0 +1,44 @@
+# File: .github/workflows/build.yml
+# What it is for: on every push it runs the tests; on a version tag (like v0.1.0) it also builds the portable .exe and the
+#   installer on a Windows machine, with smartctl and LibreHardwareMonitor added, and puts them on a draft GitHub release.
+# Uses: package.json scripts, scripts/ps/, resources/tools/. Used by: GitHub Actions.
+
+name: Build                                    # the name shown on GitHub
+on:                                            # when it runs
+  push: { branches: [main], tags: ['v*'] }     # pushes to main, and version tags
+  pull_request:                                # and every pull request
+permissions: { contents: write }               # needed to make the release
+
+jobs:                                          # the work
+  build:                                       # one job
+    runs-on: windows-latest                    # the app is for Windows, so build and test on Windows
+    steps:                                     # step by step
+      - uses: actions/checkout@v4              # get the code
+      - uses: actions/setup-node@v4            # install Node
+        with: { node-version: 22, cache: npm } # Node 22, with a download cache
+      - run: npm ci                            # install exactly what package-lock.json lists
+      - run: npm test                          # the unit tests must pass
+      - run: npm run check-prices              # the price file must be valid
+
+      - name: Add smartctl                     # the disk health tool
+        if: startsWith(github.ref, 'refs/tags/')   # only for releases
+        run: |                                 # PowerShell on Windows runners
+          choco install smartmontools -y --no-progress
+          New-Item -ItemType Directory -Force resources/tools | Out-Null
+          Copy-Item "C:\Program Files\smartmontools\bin\smartctl.exe" resources/tools/
+
+      - name: Add LibreHardwareMonitor          # the temperature and fan library
+        if: startsWith(github.ref, 'refs/tags/')   # only for releases
+        run: |                                 # the .NET Framework build, because Windows PowerShell 5.1 loads it
+          nuget install LibreHardwareMonitorLib -OutputDirectory lhm -Framework net472 -NonInteractive
+          Get-ChildItem lhm -Recurse -Filter *.dll | Where-Object { $_.FullName -match '\\lib\\(net4\d+|netstandard2\.0)\\' } | Copy-Item -Destination resources/tools -Force
+
+      - name: Build the portable .exe and the installer   # electron-builder
+        if: startsWith(github.ref, 'refs/tags/')   # only for releases
+        run: npm run dist                      # writes release/*.exe
+        env: { CSC_IDENTITY_AUTO_DISCOVERY: 'false' }   # unsigned for now (SignPath signing comes later)
+
+      - name: Make a draft release             # the owner checks it and publishes it by hand
+        if: startsWith(github.ref, 'refs/tags/')   # only for releases
+        run: gh release create "${{ github.ref_name }}" release/HCSL-*.exe --draft --title "HCSL ${{ github.ref_name }}" --notes "See README for what's checked."
+        env: { GH_TOKEN: '${{ github.token }}' } # GitHub's own token for this repo

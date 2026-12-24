@@ -1,0 +1,7 @@
+# Files git should not keep
+node_modules/
+dist/
+release/
+lhm/
+resources/tools/*
+!resources/tools/README.md
