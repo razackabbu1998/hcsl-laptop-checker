@@ -44,6 +44,10 @@ jobs:                                          # the work
       - name: Make a draft release             # the owner checks it and publishes it by hand
         if: startsWith(github.ref, 'refs/tags/') || github.event_name == 'workflow_dispatch'   # only for releases
         run: |                                 # make a draft release, or add the files to the release the owner already made on GitHub
-          gh release create "${{ inputs.tag || github.ref_name }}" (Get-ChildItem release/HCSL-*.exe).FullName --draft --title "HCSL ${{ inputs.tag || github.ref_name }}" --notes "See README for what's checked."
-          if ($LASTEXITCODE -ne 0) { gh release upload "${{ inputs.tag || github.ref_name }}" (Get-ChildItem release/HCSL-*.exe).FullName --clobber }
+          $tag = "${{ inputs.tag || github.ref_name }}"   # the version these files belong to
+          $files = (Get-ChildItem release/HCSL-*.exe).FullName   # the portable .exe and the installer
+          gh release view $tag *> $null            # is there already a release for this tag? (create would make a second, draft one)
+          if ($LASTEXITCODE -eq 0) { gh release upload $tag $files --clobber }   # yes: add the files to it
+          else { gh release create $tag $files --draft --title "HCSL $tag" --notes "See README for what's checked." }   # no: make a draft
+          exit $LASTEXITCODE                       # fail the step if the upload or create failed
         env: { GH_TOKEN: '${{ github.token }}' } # GitHub's own token for this repo
