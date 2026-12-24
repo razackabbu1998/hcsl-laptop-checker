@@ -1,6 +1,7 @@
 # File: .github/workflows/build.yml
 # What it is for: on every push it runs the tests; on a version tag (like v0.1.0) it also builds the portable .exe and the
-#   installer on a Windows machine, with smartctl and LibreHardwareMonitor added, and puts them on a draft GitHub release.
+#   installer on a Windows machine, with smartctl and LibreHardwareMonitor added, and puts them on a draft GitHub release
+#   (or on the release the owner already made for that tag on GitHub).
 # Uses: package.json scripts, scripts/ps/, resources/tools/. Used by: GitHub Actions.
 
 name: Build                                    # the name shown on GitHub
@@ -40,5 +41,7 @@ jobs:                                          # the work
 
       - name: Make a draft release             # the owner checks it and publishes it by hand
         if: startsWith(github.ref, 'refs/tags/')   # only for releases
-        run: gh release create "${{ github.ref_name }}" release/HCSL-*.exe --draft --title "HCSL ${{ github.ref_name }}" --notes "See README for what's checked."
+        run: |                                 # make a draft release, or add the files to the release the owner already made on GitHub
+          gh release create "${{ github.ref_name }}" (Get-ChildItem release/HCSL-*.exe).FullName --draft --title "HCSL ${{ github.ref_name }}" --notes "See README for what's checked."
+          if ($LASTEXITCODE -ne 0) { gh release upload "${{ github.ref_name }}" (Get-ChildItem release/HCSL-*.exe).FullName --clobber }
         env: { GH_TOKEN: '${{ github.token }}' } # GitHub's own token for this repo
