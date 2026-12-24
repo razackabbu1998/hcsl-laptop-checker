@@ -13,7 +13,7 @@
     "start": "vite build && electron .",
     "test": "vitest run",
     "check-prices": "node scripts/check-prices.mjs",
-    "dist": "vite build && electron-builder --win portable nsis"
+    "dist": "vite build && electron-builder --win portable nsis --publish never"
   },
   "devDependencies": {
     "@vitejs/plugin-react": "^6.4.0",
