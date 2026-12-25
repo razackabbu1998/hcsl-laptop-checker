@@ -45,14 +45,14 @@ Free code signing provided by [SignPath.io](https://about.signpath.io), certific
 
 Only builds made by this repository's GitHub Actions workflow, from this repository's source code, are signed, and every release is approved by hand.
 
-**Team roles**
+### Team roles
 
 - Committers and reviewers: [razackabbu1998](https://github.com/razackabbu1998) (Abbubacker Sithick J)
 - Approvers: [razackabbu1998](https://github.com/razackabbu1998) (Abbubacker Sithick J)
 
 Changes from anyone else come in as pull requests and are reviewed before they're merged.
 
-**Privacy policy**
+### Privacy policy
 
 This program will not transfer any information to other networked systems unless specifically requested by the user or the person installing or operating it. The one automatic connection is a download of the public price list (`data/prices.json`) from this GitHub repository when the app starts; it sends nothing about your laptop. Warranty pages open in your browser only when you press the button for them. Every reading and the PDF report stay on your computer.
 
